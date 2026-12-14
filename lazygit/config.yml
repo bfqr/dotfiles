@@ -1,0 +1,18 @@
+gui:
+  showRootItemInFileTree: false
+  showRandomTip: false
+  showCommandLog: false
+  theme:
+    activeBorderColor: ["#58a6ff", bold]
+    inactiveBorderColor: ["#8b949e"]
+    optionsTextColor: ["#79c0ff"]
+    selectedLineBgColor: ["#1f3651"]
+    unstagedChangesColor: ["#ff7b72"]
+git:
+  autoFetch: false
+  diffRenderers:
+    - command: 'delta --paging=never --width={{width}} {{if gt .width 140}}--side-by-side{{end}}'
+    - type: rawGit
+os:
+  editPreset: nvim
+promptToReturnFromSubprocess: false

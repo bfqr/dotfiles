@@ -1,0 +1,14 @@
+theme = "github-dark"
+editor = "nvim"
+include_untracked = true
+diff_view = "unified"
+diff_watch_interval_ms = 2000
+word_diff = true
+wrap = true
+q_quits = true
+mouse = true
+
+[keys.normal]
+"e" = "edit-file"
+"]c" = "next-hunk"
+"[c" = "prev-hunk"

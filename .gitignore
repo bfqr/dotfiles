@@ -1,0 +1,6 @@
+.DS_Store
+.nvimlog
+*.swp
+.env
+.env.*
+Brewfile.lock.json

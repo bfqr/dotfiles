@@ -1,0 +1,12 @@
+[pager]
+    diff = delta
+    show = delta
+[delta]
+    dark = true
+    line-numbers = true
+    syntax-theme = Visual Studio Dark+
+    minus-style = "syntax #3d171e"
+    minus-emph-style = "syntax #76232a"
+    plus-style = "syntax #12261e"
+    plus-emph-style = "syntax #1c512d"
+    file-style = "#79c0ff bold"

@@ -36,24 +36,22 @@ vim.keymap.set("n", "<leader>n", ":nohl<CR>")
 
 vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+vim.keymap.set("n", "<leader>fm", vim.lsp.buf.format)
 
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
-
-vim.keymap.set("n", "<leader><leader>", function()
-	vim.cmd("so")
-end)
 
 ----------------------------------------------------------------------
 
 vim.opt.guicursor = ""
 
 vim.opt.nu = true
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
+vim.opt.cursorline = true
+vim.opt.diffopt:append({ "algorithm:histogram", "indent-heuristic" })
 
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
@@ -66,7 +64,9 @@ vim.opt.wrap = false
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+if vim.fn.isdirectory(vim.fn.expand("~/.vim/undodir")) == 1 then
+  vim.opt.undodir = vim.fn.expand("~/.vim/undodir")
+end
 vim.opt.undofile = true
 
 vim.opt.hlsearch = true
@@ -78,7 +78,7 @@ vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.opt.updatetime = 50
+vim.opt.updatetime = 500
 
 -- Highlight yanked text
 -- Try with yap in normal mode
@@ -87,6 +87,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight yanked text",
 	group = vim.api.nvim_create_augroup("HighlightYank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank({ higroup = "IncSearch", timeout = 200 })
+		(vim.hl or vim.highlight).on_yank({ higroup = "IncSearch", timeout = 200 })
 	end,
 })
+
+require("review")

@@ -1,6 +1,6 @@
 return { {
   'nvim-telescope/telescope.nvim',
-  tag = '0.1.6',
+  tag = vim.fn.has('nvim-0.11') == 0 and '0.1.6' or nil,
   dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     local telescope = require("telescope")
