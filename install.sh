@@ -51,6 +51,8 @@ fi
 if [[ $only != nvim ]]; then
   link_config tuicr/config.toml "$HOME/.config/tuicr/config.toml"
   link_config git/review.gitconfig "$HOME/.config/git/review.gitconfig"
+  link_config starship/starship.toml "$HOME/.config/starship.toml"
+  link_config starship/starship-light.toml "$HOME/.config/starship-light.toml"
   link_config zsh/review.zsh "$HOME/.config/review.zsh"
   if command -v lazygit >/dev/null; then
     link_config lazygit/config.yml "$(lazygit --print-config-dir)/config.yml"

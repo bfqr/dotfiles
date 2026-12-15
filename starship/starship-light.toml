@@ -1,0 +1,46 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = '[╭─](#656d76) $directory$git_branch$git_commit$git_state$git_status$line_break[╰─](#656d76) $character'
+
+[directory]
+format = '[󰉋](#0550ae) [$path]($style)[$read_only]($read_only_style) '
+style = '#1f2328'
+truncation_length = 3
+read_only_style = "#cf222e"
+
+[git_branch]
+format = ' [󰘬 $branch]($style) '
+style = '#6639ba'
+only_attached = true
+
+[git_status]
+format = '( $all_status$ahead_behind)'
+staged = '[+${count}](#1a7f37) '
+modified = '[~${count}](#953800) '
+untracked = '[?${count}](#0a3069) '
+deleted = '[-${count}](#cf222e) '
+renamed = '[»${count}](#6639ba) '
+conflicted = '[!${count}](#cf222e) '
+stashed = '[≡${count}](#0550ae) '
+ahead = '[↑${count}](#1a7f37)'
+behind = '[↓${count}](#cf222e)'
+diverged = '[↑${ahead_count} ↓${behind_count}](#953800)'
+
+[character]
+success_symbol = '[❯](#0550ae)'
+error_symbol = '[❯](#cf222e)'
+
+[gcloud]
+disabled = true
+
+[aws]
+disabled = true
+
+[package]
+disabled = true
+
+[git_commit]
+style = '#6639ba'
+
+[git_state]
+style = '#953800'
