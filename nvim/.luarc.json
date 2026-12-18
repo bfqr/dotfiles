@@ -1,7 +1,1 @@
-{
-    "diagnostics.globals": [
-        "vim",
-        "opts",
-        "Util"
-    ]
-}
+{"diagnostics.globals": ["vim"]}

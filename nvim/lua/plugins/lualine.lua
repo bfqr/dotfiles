@@ -7,7 +7,11 @@ return {
 			lualine_b = { "branch", "diff" },
 			lualine_c = { { "filename", path = 1 } },
 			lualine_x = { "diagnostics" },
-			lualine_y = { function() return "Espace Espace • Menu" end },
+			lualine_y = {
+				function()
+					return "Espace Espace • Menu"
+				end,
+			},
 			lualine_z = { "location" },
 		},
 	},

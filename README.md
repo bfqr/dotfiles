@@ -54,10 +54,10 @@ sur Espace pour le menu, puis choisir une action. Les raccourcis directs sont
 `Espace gr` pour la revue, `Espace gu` pour l’actualiser, `Espace ff` pour les
 fichiers, `Espace fs` pour la recherche et `Espace tt` pour le thème GitHub.
 
-À partir de Neovim 0.11, le profil de revue utilise `nvim/review-lock.json`.
-Il conserve la recherche, la navigation, Git et l’édition, sans les anciens
-modules Mason, LSP, Copilot et nvim-cmp. Le profil historique utilise
-`nvim/lazy-lock.json`. Les deux profils ont des dossiers d’extensions distincts.
+La configuration est testée sous Neovim 0.13. Lazy charge les extensions
+de `nvim/lua/plugins/` aux versions de `nvim/lazy-lock.json`. Le menu et ses
+raccourcis sont définis dans `nvim/lua/review.lua`. Les autres raccourcis
+sont dans `nvim/lua/keymaps.lua`.
 
 ## Sauvegarder et restaurer
 
